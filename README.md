@@ -1,26 +1,58 @@
 # own-db
 
-## build
+Minimal DBMS scaffold 
+
+---
+
+## Build
+
 cargo build
 
-## run
+---
+
+## Run
+
 cargo run -- --help
 cargo run -- init --db ./demo-db
 cargo run -- doctor --db ./demo-db
 
-## debug / logging
+---
 
-# verbose (info logs)
+## Debug / Logging
+
+Verbose (info logs):
+
 cargo run -- --verbose init --db ./demo-db
 
-# debug (debug logs)
+Debug (debug logs):
+
 cargo run -- --debug init --db ./demo-db
 
-# via environment variable (recommended)
-RUST_LOG=debug cargo run -- init --db ./demo-db
+Environment:
 
-# alternative env variable
+RUST_LOG=debug cargo run -- init --db ./demo-db
 LOG_LEVEL=debug cargo run -- init --db ./demo-db
 
-## test
+---
+
+## Tests
+
 cargo test
+
+---
+
+## Example DB structure
+
+demo-db/
+  dbmeta.json
+  data/
+  wal/
+  tmp/
+
+---
+
+## Quick demo
+
+cargo build
+cargo run -- init --db ./demo-db
+cargo run -- doctor --db ./demo-db
