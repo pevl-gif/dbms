@@ -4,8 +4,11 @@ use std::path::PathBuf;
 #[derive(Debug, Parser)]
 #[command(name = "db-cli")]
 pub struct Cli {
-    #[arg(long, global = true)]
+    #[arg(long, global = true, help = "Verbose mode (info logs)")]
     pub verbose: bool,
+
+    #[arg(long, global = true, help = "Debug mode (debug logs)")]
+    pub debug: bool,
 
     #[command(subcommand)]
     pub command: Commands,

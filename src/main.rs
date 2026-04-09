@@ -23,7 +23,7 @@ fn main() {
 
 fn run() -> Result<()> {
     let cli = Cli::parse();
-    init_logging(cli.verbose);
+    init_logging(cli.verbose, cli.debug);
 
     debug!("starting db-cli");
 
@@ -37,18 +37,32 @@ fn run() -> Result<()> {
         }
         Commands::Doctor { db } => {
             let meta = open_db(&db)?;
-            println!("DB OK: engine={}, version={}", meta.engine, meta.format_version);
+            println!(
+                "DB OK: engine={}, version={}",
+                meta.engine,
+                meta.format_version
+            );
         }
     }
 
     Ok(())
 }
 
-fn init_logging(verbose: bool) {
-    let filter = if verbose { "debug" } else { "info" };
+fn init_logging(verbose: bool, debug: bool) {
+    let default_level = if debug {
+        "debug"
+    } else if verbose {
+        "info"
+    } else {
+        "warn"
+    };
+
+    let env_filter = std::env::var("RUST_LOG")
+        .or_else(|_| std::env::var("LOG_LEVEL"))
+        .unwrap_or_else(|_| default_level.to_string());
 
     tracing_subscriber::fmt()
-        .with_env_filter(filter)
+        .with_env_filter(env_filter)
         .with_target(false)
         .without_time()
         .init();
